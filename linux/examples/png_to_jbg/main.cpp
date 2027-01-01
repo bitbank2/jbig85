@@ -1,8 +1,11 @@
 //
-//  png_to_jbg
-//  A command line tool to convert 1-bit PNG images to JBIG
+// png_to_jbg
+// A command line tool to convert 1-bit PNG images to JBIG
 //
-//  Created by Larry Bank on 12/31/2026
+// SPDX-FileCopyrightText: 2026 BitBank Software, Inc.
+// SPDX-License-Identifier: GPL-2.0
+//
+// This tool makes use of my PNGdec library (https://github.com/bitbank2/PNGdec)
 //
 
 #include <PNGdec.h>
@@ -13,6 +16,10 @@ int iOutSize;
 // The threshold at which it's worth using the JBIG file
 // instead of the original PNG. Defaults to 80%
 #define PERCENT_THRESHOLD 80
+
+//
+// Called by the jbig85 encoder for header and compressed data output
+//
 static void enc_callback(uint8_t *start, size_t len, void *file)
 {
     memcpy(&pOutput[iOutSize], start, len);
@@ -126,4 +133,4 @@ int main(int argc, const char * argv[]) {
         return 1; // use the image
     }
     return 0;
-}
+} /* main() */
