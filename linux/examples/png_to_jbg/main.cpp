@@ -84,7 +84,7 @@ int main(int argc, const char * argv[]) {
         return -1;
     }
     if (png.getBpp() != 1) {
-        fprintf(stderr, "PNG image must be 1-bpp!\n");
+        fprintf(stderr, "PNG image must be 1 bit per pixel!\n");
         return -1;
     }
 //        printf("image specs: (%d x %d), %d bpp, pixel type: %d\n", png.getWidth(), png.getHeight(), png.getBpp(), png.getPixelType());
